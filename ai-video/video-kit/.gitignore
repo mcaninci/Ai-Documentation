@@ -1,0 +1,11 @@
+node_modules/
+out/
+.env
+*.log
+.DS_Store
+public/stok/*
+public/kendi/*
+public/ses/*
+!public/stok/.gitkeep
+!public/kendi/.gitkeep
+!public/ses/.gitkeep

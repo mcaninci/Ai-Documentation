@@ -1,0 +1,10 @@
+{
+  "aktif": "kagit",
+  "yaziTipi": "Inter",
+  "stiller": {
+    "kagit":  { "zemin": "#F1EFE7", "vurgu": "#E8543A", "yazi": "#161616" },
+    "gece":   { "zemin": "#101418", "vurgu": "#7CE0C3", "yazi": "#F4F2EA" },
+    "krem":   { "zemin": "#FCE8D5", "vurgu": "#5B3FD6", "yazi": "#241B3F" },
+    "petrol": { "zemin": "#0F3F46", "vurgu": "#F2B33D", "yazi": "#FFFDF8" }
+  }
+}
