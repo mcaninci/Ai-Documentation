@@ -8,7 +8,7 @@ Tek satırla bitmez: ilk taslağı alır, beğenmediğini düz Türkçe söylers
 ## Gerekenler
 - Claude Code (Claude aboneliği veya Console hesabı)
 - macOS 15+ (geçici ses `say` komutu macOS'a özel), Node.js 20+, ffmpeg
-- Whisper (konuşma zamanları)
+- faster-whisper (konuşma zamanları)
 - İsteğe bağlı: ElevenLabs (ticari kullanım ücretli plan ister)
 
 ## Kurulum

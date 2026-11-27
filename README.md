@@ -4,7 +4,7 @@ Yapay zekâ ile üretim üzerine ücretsiz dokümanlar ve projeler.
 Hazırlayan: [@benkarsininyazilimcisiyim](https://www.instagram.com/benkarsininyazilimcisiyim/)
 
 ## AI video
-- [video-kit](ai-video/video-kit/): Claude Code ile tek klasörden dikey video (proje)
+- [video-kit](ai-video/video-kit/): Claude Code ile tek klasörden dikey video, sessizlik kesme, altyazı ve karusel (proje)
 - [video-kit rehberi](ai-video/dokumanlar/video-kit-rehberi-benkarsininyazilimcisiyim.pdf) (PDF)
 - [Claude'u video editörüne çevir: 12 repo](ai-video/dokumanlar/claudevideo-repolar-benkarsininyazilimcisiyim.pdf) (PDF)
 - [Hareketli grafik: 5 prompt kütüphanesi](ai-video/dokumanlar/motion-kutuphaneler-benkarsininyazilimcisiyim.pdf) (PDF)
