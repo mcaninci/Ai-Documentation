@@ -1,0 +1,10 @@
+{
+  "etiket": "@hesabin",
+  "slaytlar": [
+    { "baslik": "Evde internet neden yavaşlar?", "maddeler": [] },
+    { "baslik": "Modem kapalı yerde", "maddeler": ["Dolap içi sinyali keser", "Ortaya ve yükseğe koy"] },
+    { "baslik": "Kanal kalabalık", "maddeler": ["Komşu ağlar aynı kanalda olabilir", "Modemden kanalı değiştir"] },
+    { "baslik": "Çok cihaz bağlı", "maddeler": ["Arka planda indirme yapanlar", "Bağlı cihaz listesine bak"] },
+    { "baslik": "Kaydet, sonra lazım olur", "maddeler": [] }
+  ]
+}

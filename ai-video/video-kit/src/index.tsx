@@ -8,6 +8,8 @@ import { Ornek3D, ORNEK3D_KARE } from "./ornek3d";
 import { KapiGecisi, GECIS_FRAMES } from "./casino/gecis";
 import { Kumarhane } from "./casino/reels";
 import casino from "./casino/ses.json";
+import { Cekim, CEKIM_FRAMES } from "./cekim";
+import { Karusel, SLAYT_FRAMES } from "./karusel";
 
 const S = marka.stiller[marka.aktif as keyof typeof marka.stiller];
 const FONT = "Helvetica Neue, Arial, sans-serif";
@@ -78,6 +80,8 @@ const Galeri: React.FC = () => {
 
 registerRoot(() => (
   <>
+    <Composition id="cekim" component={Cekim} durationInFrames={CEKIM_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="karusel" component={Karusel} defaultProps={{ i: 0 }} durationInFrames={SLAYT_FRAMES} fps={30} width={1080} height={1350} />
     <Composition id="casino" component={KapiGecisi} durationInFrames={GECIS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="casino-reels" component={Kumarhane} durationInFrames={casino.frames} fps={30} width={1080} height={1920} />
     <Composition id="uc-boyut" component={Ornek3D} durationInFrames={ORNEK3D_KARE} fps={30} width={1080} height={1920} />

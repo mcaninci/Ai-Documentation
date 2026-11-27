@@ -15,7 +15,7 @@ Tek satırla bitmez: ilk taslağı alır, beğenmediğini düz Türkçe söylers
 ```bash
 brew install node ffmpeg python@3.11
 curl -fsSL https://claude.ai/install.sh | bash
-python3.11 -m venv ~/whisper-venv && ~/whisper-venv/bin/pip install -U openai-whisper
+python3.11 -m venv ~/whisper-venv && ~/whisper-venv/bin/pip install -U faster-whisper
 git clone https://github.com/mcaninci/Ai-Documentation.git
 cd Ai-Documentation/ai-video/video-kit
 npm install
@@ -31,6 +31,19 @@ npm run render   # out/video.mp4
 npm run kontrol  # donuk bölüm var mı
 npm run puan     # 6 maddelik puan
 npm run banka    # sahne galerisi: out/banka.mp4
+```
+
+## Kendi çekimin
+Videonu `public/kendi/` içine at, sonra:
+```bash
+npm run cekim      # sessizlikleri keser, altyazı ekler, out/cekim.mp4
+```
+İlk çalıştırmada Whisper modeli indirilir. Gürültülü kayıtta `KIT_SESSIZLIK_DB=-30 npm run cekim` dene.
+
+## Karusel
+`karusel.json` içine slaytları yaz (veya Claude'a yazdır), sonra:
+```bash
+npm run karusel    # her slayt ayrı video: out/karusel/
 ```
 
 ## Claude Code ile

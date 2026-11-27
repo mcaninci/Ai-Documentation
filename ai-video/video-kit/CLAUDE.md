@@ -31,13 +31,17 @@
 - Ücretli üretimden önce metni ve yaklaşık karakter sayısını göster, onay iste.
 - Onay yoksa macOS "say -v Yelda" ile geçici ses üret.
 - Arka plana müzik ve konuya uygun efekt ekle; konuşma sırasında müziği kıs (ffmpeg sidechaincompress).
-- Whisper ile kelime zamanlarını çıkar; sahne ve altyazıyı buna göre ayarla:
-  ~/whisper-venv/bin/whisper ses.mp3 --language Turkish --model small --word_timestamps True --output_format json
+- Kelime zamanlarını çıkar; sahne ve altyazıyı buna göre ayarla:
+  ~/whisper-venv/bin/python -I scripts/kelime.py ses.mp3 kelime.json
 
 ## Kendi çekimim (public/kendi/)
+- Önce `npm run cekim` kullan; sonucu kontrol et, yanlış kelimeleri src/cekim.json içinde düzelt.
 - ffmpeg silencedetect ile 0,4 saniyeden uzun sessizlikleri bul ve kes. Kelimeleri bölme.
 - Whisper ile altyazı üret. Altyazı kelime kelime vurgulansın.
 - Orijinal dosyayı değiştirme; çıktıyı out/ içine yaz.
+
+## Karusel
+- Metni karusel.json içine yaz (slayt başına en fazla 4 kısa madde), onay al, `npm run karusel` çalıştır.
 
 ## Sahne bankası
 - Önce src/sahneler.tsx içindeki sahneleri kullan; her cümle için src/plan.ts'e sahne yaz.

@@ -10,6 +10,8 @@
     "puan": "node scripts/puanla.mjs out/video.mp4",
     "banka": "remotion render src/index.tsx banka out/banka.mp4",
     "uc-boyut": "remotion render src/index.tsx uc-boyut out/uc-boyut.mp4 --gl=angle",
+    "cekim": "node scripts/cekim.mjs",
+    "karusel": "node scripts/karusel.mjs",
     "casino": "node scripts/casino.mjs",
     "kurulum": "bash scripts/kurulum-kontrol.sh"
   },
