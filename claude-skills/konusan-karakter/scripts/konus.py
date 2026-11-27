@@ -1,15 +1,34 @@
 """Metne göre karakter zamanlaması: metin.txt -> public/ses/ses.wav + src/data.json
 Kullanım (proje klasöründe):
-  python3 -I <skill>/scripts/konus.py            # geçici ses (macOS say), ek paket gerekmez
+  python3 -I <skill>/scripts/konus.py            # geçici ses (macOS veya Windows sesi); Windows'ta komut "python"
   <faster-whisper kurulu python> -I <skill>/scripts/konus.py kayit.mp3  # gerçek ses
 metin.txt: her satır bir cümle, başında poz etiketi: [parmak] [aciklama] [dusun] [onay] [gogus] [telefon]
 """
 import array, difflib, json, math, os, re, subprocess, sys, tempfile
 
+for akis in (sys.stdout, sys.stderr):
+    akis.reconfigure(encoding="utf-8")
+
 POZ = {"parmak", "aciklama", "dusun", "onay", "gogus", "telefon"}
 HIZ, FPS = 48000, 30
 
 def run(*a): subprocess.run(a, check=True)
+def gecici_ses(metin, dosya):
+    """İşletim sisteminin kendi sesiyle geçici seslendirme."""
+    if sys.platform == "darwin":
+        run("say", "-v", "Yelda", "-r", "195", "-o", dosya + ".aiff", metin)
+        return dosya + ".aiff"
+    if sys.platform == "win32":
+        open(dosya + ".txt", "w", encoding="utf-8").write(metin)
+        komut = ("Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+                 "$v = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -eq 'tr-TR' } | Select-Object -First 1; "
+                 "if (-not $v) { exit 3 }; $s.SelectVoice($v.VoiceInfo.Name); "
+                 f"$s.SetOutputToWaveFile('{dosya}.wav'); $s.Speak((Get-Content -Raw -Encoding UTF8 '{dosya}.txt')); $s.Dispose()")
+        if subprocess.run(["powershell", "-NoProfile", "-Command", komut]).returncode != 0:
+            sys.exit("Windows'ta Türkçe ses yok. Ayarlar > Zaman ve dil > Konuşma bölümünden Türkçe ses ekle ya da ses dosyası ver.")
+        return dosya + ".wav"
+    sys.exit("Bu sistemde geçici ses yok: ses dosyası ver.")
+
 def sade(s): return re.sub(r"[^a-zçğıöşü0-9]", "", s.replace("İ", "i").replace("I", "ı").lower())
 
 satirlar = []
@@ -59,9 +78,9 @@ if len(sys.argv) > 1:  # gerçek kayıt: cümle başlarını yazıya dökerek bu
 else:  # geçici ses
     ses, baslar = array.array("h"), []
     for i, (_, t) in enumerate(satirlar):
-        run("say", "-v", "Yelda", "-r", "195", "-o", f"{tmp}/{i}.aiff", t)
+        yol = gecici_ses(t, os.path.join(tmp, str(i)))
         baslar.append(int(len(ses) / HIZ * FPS))
-        ses += pcm(f"{tmp}/{i}.aiff", f"{i}.pcm")
+        ses += pcm(yol, f"{i}.pcm")
         ses += array.array("h", [0] * int(HIZ * 0.2))
 
 os.makedirs("public/ses", exist_ok=True)

@@ -1,12 +1,12 @@
 ---
 name: konusan-karakter
-description: Fotoğraf veya karikatürden konuşan çizgi karakter oluşturur ve videolarda metne göre oynatır (poz, ağız, göz kırpma). Kullanıcı "karakterim", "avatarım", "konuşan karakter", "beni çizgi karakter yap", "karakteri bu metinle konuştur", "videoya karakterimi koy" dediğinde veya anlatıcı/avatarlı bir Reels, Shorts, TikTok istediğinde bu skill'i kullan; "skill" kelimesi geçmese de.
+description: Fotoğraf veya karikatürden konuşan çizgi karakter oluşturur ve videolarda metne göre oynatır (poz, ağız, göz kırpma), ElevenLabs veya verilen ses dosyasıyla seslendirir. macOS ve Windows. Kullanıcı "karakterim", "avatarım", "konuşan karakter", "beni çizgi karakter yap", "karakteri bu metinle konuştur", "videoya karakterimi koy" dediğinde veya anlatıcı/avatarlı bir Reels, Shorts, TikTok istediğinde bu skill'i kullan; "skill" kelimesi geçmese de.
 ---
 
 # Konuşan karakter
 
 Karakter = 8 şeffaf PNG + `rig.json` (ağız ve göz yeri) + küçük bir Remotion projesi.
-Görsel Codex'in yerleşik aracıyla üretilir; video kodla yapılır. Yapay zeka video modeli yok.
+Görseller Codex ile üretilir ya da kullanıcı verir; video kodla yapılır. Yapay zeka video modeli yok.
 
 ## 0. Önce karakteri belirle (her istekte ilk iş)
 "Karakterimi konuştur", "videoya karakter ekle" gibi her istekte `ls assets/karakterler/` çalıştır.
@@ -19,17 +19,21 @@ Görsel Codex'in yerleşik aracıyla üretilir; video kodla yapılır. Yapay zek
 
 Karakter görselleri kişisel veridir: açık depoya veya paylaşılan pakete koyma.
 
-Codex kullanım sınırı dolarsa betik hatayı yazar: sınır açılınca tekrar dene. Başka ücretli görsel servisine sormadan geçme.
-
-Gerekenler: macOS, Node.js 20+, ffmpeg, python3. Yeni karakter için ayrıca `codex` (ChatGPT aboneliği). Gerçek ses kaydı için `faster-whisper`.
-Ortak `~/MediaTools` varsa kullanılır; yoksa proje kendi paketlerini kurar.
+Gerekenler: Node.js 20+, ffmpeg, Python 3. macOS ve Windows'ta çalışır (betikler Node ve Python).
+Windows'ta `python3 -I` yerine `python -I` yaz. Ortak `~/MediaTools` varsa kullanılır; yoksa proje kendi paketlerini kurar.
 
 ## A. Yeni karakter oluştur
 1. Referans al (fotoğraf/karikatür). Yoksa yalnız tarif yeter: referans yerine `-`. Çıktı klasörü `assets/karakterler/<ad>`.
    Gerçek bir kişi ise yalnız kullanıcının kendisi veya izinli kişi.
-2. `scripts/uret.sh <klasor> <referans|-> "saç, gözlük, sakal, kıyafet renkleri"` (birkaç dakika; arka planda çalıştır).
-   Tek görseli yenilemek için sona adını ekle: `... "tarif" poz-onay`.
-3. `scripts/kontrol.sh <klasor> <sheet.jpg>` çalıştır ve iki resmi de kendin incele.
+2. Görselleri hazırla. İki yoldan biri yeter:
+   - **A1, Codex varsa:** `node scripts/uret.mjs <klasor> <referans|-> "saç, gözlük, sakal, kıyafet renkleri"` (birkaç dakika; arka planda).
+     Tek görseli yenilemek için sona adını ekle: `... "tarif" poz-onay`. Codex sınırı dolarsa betik hatayı yazar.
+   - **A2, görselleri kullanıcı veriyorsa** (herhangi bir görsel aracı veya çizer): klasöre 1024x1024 şeffaf PNG olarak şu adlarla koy:
+     `notr-kapali` (ağız kapalı ve nötr, işaret parmağı yukarı), `poz-parmak`, `poz-aciklama`, `poz-gogus`, `poz-onay`, `poz-dusun`, `poz-telefon`, `goz-kapali`.
+     Baş her görselde aynı yerde ve aynı boyda olmalı. Kullanıcı hazır istem isterse `scripts/uret.mjs` içindeki İngilizce metinleri ver.
+     Eksik poz varsa en yakın pozun kopyasını koy ve bunu söyle.
+   Claude görsel çizemez: Codex de görsel de yoksa kullanıcıdan görselleri iste, uydurma.
+3. `node scripts/kontrol.mjs <klasor> <sheet.jpg>` çalıştır ve iki resmi de kendin incele.
    Kafa boyu/yeri kayan, eli yüzü kapatan, fazla parmaklı pozu yeniden üret.
    Yalnız uzaklaşmış poz için `rig.json` içindeki `fix` ile CSS transform ver.
 4. Izgaralı resimden ölç ve `<klasor>/rig.json` yaz (1024x1024 koordinat):
@@ -41,7 +45,7 @@ Ortak `~/MediaTools` varsa kullanılır; yoksa proje kendi paketlerini kurar.
    Ağız dudağın üstünde değilse veya dikiş izi varsa rig değerlerini düzelt, tekrar bak.
 
 ## B. Metne göre konuştur
-1. `scripts/kur.sh <proje> <karakter-adi | karakter-klasoru>`
+1. `node scripts/kur.mjs <proje> <karakter-adi | karakter-klasoru>`
 2. `metin.txt` yaz: her satır kısa bir cümle, başında poz etiketi. Pozu cümlenin anlamına göre sen seç:
 
 | Etiket | Ne zaman |
@@ -54,10 +58,17 @@ Ortak `~/MediaTools` varsa kullanılır; yoksa proje kendi paketlerini kurar.
 | `[telefon]` | yorum, takip, gönder, kaydet çağrısı |
 
    Aynı pozu art arda iki cümleden fazla kullanma.
-3. Ses (proje klasöründe):
-   `python3 -I <skill>/scripts/konus.py` geçici ses üretir.
-   Gerçek kayıt varsa faster-whisper kurulu python ile (`~/MediaTools/whisper/venv/bin/python` veya `~/whisper-venv/bin/python`) dosya yolunu argüman ver; cümle başları kayıttan bulunur.
-   ElevenLabs ücretlidir: önce metni ve maliyeti göster, onay al.
+3. Ses (proje klasöründe). Sıra şu; ilk uyan yolu kullan:
+   - **Kullanıcı ses dosyası verdiyse** onu kullan, yeniden üretme:
+     `<faster-whisper kurulu python> -I <skill>/scripts/konus.py kayit.mp3`
+     (`~/MediaTools/whisper/venv` veya `~/whisper-venv`; Windows: `whisper-venv\Scripts\python.exe`). Kayıt `metin.txt` ile aynı sırada olmalı.
+   - **ElevenLabs MCP bağlıysa** (araç adında `creative_generate_speech` geçer):
+     1. `creative_list_voices` ile ses seç; kullanıcının kendi sesi varsa hangisi olduğunu sor.
+     2. Metni etiketsiz, her cümle ayrı satır olarak hazırla. `estimate_only: true`, `generations_count: 1` ile maliyeti al.
+     3. Metni ve krediyi göster, **onay al**. Ücretlidir.
+     4. Aynı çağrıyı `estimate_only` olmadan bir kez yap. Durumu `creative_get_flow_run_status` ile oku; tekrar üretme.
+     5. Çıkan MP3'ü projeye indir ve yukarıdaki dosya yoluyla `konus.py`'ye ver.
+   - **İkisi de yoksa:** `python3 -I <skill>/scripts/konus.py` işletim sisteminin sesiyle geçici seslendirir (macOS `say`; Windows'ta Türkçe konuşma sesi kurulu olmalı). Bunun geçici olduğunu söyle.
 4. Önizle: `npx remotion render src/index.tsx video out/onizleme.mp4 --crf=25`.
    Her cümleden bir kare bak (yazı taşıyor mu, poz doğru mu). Sesi dinleyemiyorsan söyle.
    Kendi videonun üstüne bindirmek için saydam katman:
