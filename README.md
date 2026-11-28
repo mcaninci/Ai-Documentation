@@ -10,6 +10,7 @@ Hazırlayan: [@benkarsininyazilimcisiyim](https://www.instagram.com/benkarsininy
 - [Hareketli grafik: 5 prompt kütüphanesi](ai-video/dokumanlar/motion-kutuphaneler-benkarsininyazilimcisiyim.pdf) (PDF)
 - [Claude'u motion tasarımcısı yapan 7 prompt](ai-video/dokumanlar/7-motion-prompt-benkarsininyazilimcisiyim.md)
 - [Web sitene Claude ile hareket kat: 5 efekt](ai-video/dokumanlar/web-sitesi-5-hareket-efekti-benkarsininyazilimcisiyim.md)
+- [Claude'u video editörüne çevir: 10 ücretsiz araç](ai-video/dokumanlar/claude-video-editoru-10-arac-benkarsininyazilimcisiyim.md)
 
 ## Claude skill'leri
 - [konusan-karakter](claude-skills/): fotoğrafından konuşan çizgi karakter
