@@ -71,7 +71,3 @@ Bu sürümü telefon görünümü, klavyeyle gezinme, hareketi azalt ayarı,
 kırık görsel yolları ve gereksiz yükleme açısından kontrol et.
 Doğrulayabildiğin sorunları düzelt. Test edemediğini "geçti" deme, listele.
 ```
-
----
-
-Karuseldeki örnek ekran videoları [@mobileeditingclub](https://www.instagram.com/mobileeditingclub/) hesabına aittir.
