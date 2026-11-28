@@ -11,9 +11,11 @@ Hazırlayan: [@benkarsininyazilimcisiyim](https://www.instagram.com/benkarsininy
 - [Claude'u motion tasarımcısı yapan 7 prompt](ai-video/dokumanlar/7-motion-prompt-benkarsininyazilimcisiyim.md)
 - [Web sitene Claude ile hareket kat: 5 efekt](ai-video/dokumanlar/web-sitesi-5-hareket-efekti-benkarsininyazilimcisiyim.md)
 - [Claude'u video editörüne çevir: 10 ücretsiz araç](ai-video/dokumanlar/claude-video-editoru-10-arac-benkarsininyazilimcisiyim.md)
+- [Claude ile tek çekim, 4 efekt](ai-video/dokumanlar/claude-tek-cekim-4-efekt-benkarsininyazilimcisiyim.md)
 
 ## Claude skill'leri
 - [konusan-karakter](claude-skills/): fotoğrafından konuşan çizgi karakter
+- [video-efekt](claude-skills/video-efekt/): videoda kişiyi ayır, efekt ekle (Mac ve Windows)
 
 ## Araç kurulumları
 - [CLI-Anything kurulumu](cli-anything-kurulum-benkarsininyazilimcisiyim.pdf) (PDF)
