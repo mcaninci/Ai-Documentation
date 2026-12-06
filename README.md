@@ -14,6 +14,8 @@ Hazırlayan: [@benkarsininyazilimcisiyim](https://www.instagram.com/benkarsininy
 - [Claude ile tek çekim, 4 efekt](ai-video/dokumanlar/claude-tek-cekim-4-efekt-benkarsininyazilimcisiyim.md)
 
 ## Claude skill'leri
+- [Skill rehberi: nedir, nasıl yazılır, hangileri işime yarıyor](skill-rehberi-benkarsininyazilimcisiyim.md)
+- [reel-aciklama](claude-skills/reel-aciklama/SKILL.md): reel açıklaması yazma kuralları
 - [konusan-karakter](claude-skills/): fotoğrafından konuşan çizgi karakter
 - [video-efekt](claude-skills/video-efekt/): videoda kişiyi ayır, efekt ekle (Mac ve Windows)
 
