@@ -22,3 +22,4 @@ Hazırlayan: [@benkarsininyazilimcisiyim](https://www.instagram.com/benkarsininy
 ## Araç kurulumları
 - [CLI-Anything kurulumu](cli-anything-kurulum-benkarsininyazilimcisiyim.pdf) (PDF)
 - [Graphify kurulumu: Claude ve Codex token tasarrufu](graphify-kurulum-benkarsininyazilimcisiyim.md)
+- [Dot rehberi: ChatGPT'nin asistanını kur, iş ver, kontrol et](dot-rehberi-benkarsininyazilimcisiyim.md)
