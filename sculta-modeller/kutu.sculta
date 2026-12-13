@@ -1,0 +1,4 @@
+units("mm")
+kutu = box(90, 60, 30, z0=0)
+  | bevel(vertical, 6, segs=4)
+  | shell(2.4, open_top=true)

@@ -1,0 +1,6 @@
+units("mm")
+_t = text3d("CLAUDE", height=12, depth=3) | align(x, center, 4) | align(y, center, 0) | align_z0(3)
+tag = box(74, 22, 4, z0=0)
+  | bevel(vertical, 5, segs=4)
+  | cut(cyl(3, 12, at=(-31, 0, 2)))
+  | add(_t)

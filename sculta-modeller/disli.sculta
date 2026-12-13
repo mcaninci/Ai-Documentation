@@ -1,0 +1,4 @@
+units("mm")
+_h = cyl(2.5, 12)
+wheel = gear(24, module=2, h=8, bore=4, z0=0)
+  | cut(_h, at=[(13 * cos(2 * pi * i / 6), 13 * sin(2 * pi * i / 6), 4) for i in range(6)])

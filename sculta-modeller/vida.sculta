@@ -1,0 +1,4 @@
+units("mm")
+_bas = cyl(10, 6, segs=6, z0=0)
+_dis = thread(5, 6.5, 2.5, 8) | align_z0(5.8)
+vida = _bas | add(_dis)

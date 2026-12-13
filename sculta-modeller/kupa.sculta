@@ -1,0 +1,4 @@
+units("mm")
+_b = cyl(40, 90, segs=64, z0=0) | shell(4, open_top=true)
+_h = arc_tube(center=(38, 0, 45), rx=24, rz=26, start=-85, end=85, r=5)
+kupa = _b | add(_h)
