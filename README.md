@@ -3,6 +3,11 @@
 Yapay zekâ ile üretim üzerine ücretsiz dokümanlar ve projeler.
 Hazırlayan: [@benkarsininyazilimcisiyim](https://www.instagram.com/benkarsininyazilimcisiyim/)
 
+## ⭐ Repoya nasıl yıldız verilir?
+Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHub’a giriş yap, repo ana sayfasını aç ve sağ üstteki Star düğmesine tıkla. Düğmede Starred yazıyorsa tamamdır 😊
+
+[![GitHub'da sağ üstteki Star düğmesi](assets/github-yildiz-verme.jpg)](https://github.com/mcaninci/Ai-Documentation)
+
 ## AI video
 - [video-kit](ai-video/video-kit/): Claude Code ile tek klasörden dikey video, sessizlik kesme, altyazı ve karusel (proje)
 - [video-kit rehberi](ai-video/dokumanlar/video-kit-rehberi-benkarsininyazilimcisiyim.pdf) (PDF)

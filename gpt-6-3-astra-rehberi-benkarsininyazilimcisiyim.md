@@ -199,3 +199,5 @@ Sonunda oynayacağım adresi ve kontrolleri yaz.
 - [Google: Gemini fiyatları](https://aistudio.google.com/docs/pricing)
 
 Fiyatlar, limitler ve menü adları değişebilir. Karar vermeden önce resmî sayfaya bak.
+
+⭐ Rehber işine yaradıysa: [Repoya nasıl yıldız verilir?](https://github.com/mcaninci/Ai-Documentation#-repoya-nasıl-yıldız-verilir)
