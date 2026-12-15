@@ -28,5 +28,6 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [CLI-Anything kurulumu](cli-anything-kurulum-benkarsininyazilimcisiyim.pdf) (PDF)
 - [Graphify kurulumu: Claude ve Codex token tasarrufu](graphify-kurulum-benkarsininyazilimcisiyim.md)
 - [Dot rehberi: ChatGPT'nin asistanını kur, iş ver, kontrol et](dot-rehberi-benkarsininyazilimcisiyim.md)
+- [Claude Duet rehberi: kurulum ve ChatGPT Dot karşılaştırması](duet-rehberi-benkarsininyazilimcisiyim.md)
 - [ChatGPT 6.3 Astra rehberi: özellikleri, farkı, ne zaman hangisi](gpt-6-3-astra-rehberi-benkarsininyazilimcisiyim.md)
 - [Claude ile 3D çizim: Sculta kurulumu ve kullanımı](sculta-3d-rehberi-benkarsininyazilimcisiyim.md)
