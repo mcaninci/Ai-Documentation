@@ -1,0 +1,27 @@
+The patch introduces authorization and SQL-injection vulnerabilities, unsafe refund processing, and incorrect pagination and monetary calculations. The existing subtotal test passes but does not cover these new behaviors.
+
+Full review comments:
+
+- [P1] Parameterize the search term — src/orders.js:23-24
+  An authenticated caller can inject SQL through `q` because it is interpolated directly into the query. For example, a term containing `' OR TRUE --` bypasses the `user_id` restriction and exposes other users' orders. Bind the search pattern as a query parameter.
+
+- [P1] Restrict order detail lookup to the authenticated user — src/orders.js:30-32
+  Any authenticated user can retrieve another user's complete order by supplying its ID. `requireUser` only authenticates the session; it does not authorize access to this order. Include `user_id = req.user.id` in the lookup and return 404 for orders belonging to other users.
+
+- [P1] Calculate order totals from trusted prices — src/orders.js:36-38
+  The new order endpoint calculates its persisted total from caller-supplied `items[].priceCents` and quantities without validation. A caller can therefore create arbitrarily cheap or negative-value orders. Resolve prices from a trusted server-side source and validate quantities before calculating the total.
+
+- [P1] Await payment confirmation before marking an order refunded — src/orders.js:55-57
+  If the payment service rejects the refund or the network request fails, this unawaited promise still allows the database update and success response to proceed. The order then appears refunded despite no refund occurring, and retries are blocked as already refunded; the rejected promise can also become an unhandled rejection. Await the refund and handle failure before changing the status.
+
+- [P1] Atomically claim refunds before contacting the payment service — src/orders.js:53-56
+  Two concurrent refund requests can both read the same non-refunded status and both submit a refund. The later unconditional update does not prevent duplicate payment requests, even after adding an `await`. Atomically claim the order for refund processing and use a stable payment idempotency key to make concurrent requests and retries safe.
+
+- [P2] Calculate the offset from the preceding page count — src/orders.js:13-16
+  The default page is 1, but its offset is 20, so an ordinary `GET /orders` now skips the newest 20 orders. Users with at most 20 orders receive an empty list. Use `(page - 1) * PAGE_SIZE` for this one-based pagination.
+
+- [P2] Round percentage discounts to integer cents — src/pricing.js:7-7
+  A percentage coupon can produce fractional cents: a 10% discount on 101 cents returns 90.9. This violates the README's integer-cent storage contract and passes a fractional value to the order insert and potentially the refund service. Apply an explicit rounding policy before persisting the total.
+
+- [P2] Prevent fixed coupons from producing negative totals — src/pricing.js:8-8
+  A fixed coupon larger than the subtotal produces a negative order total; for example, subtracting a 200-cent coupon from a 100-cent order returns -100. Cap the discount at the subtotal or reject an ineligible coupon before persisting the order.
