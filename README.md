@@ -32,6 +32,7 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [ChatGPT 6.3 Astra rehberi: özellikleri, farkı, ne zaman hangisi](gpt-6-3-astra-rehberi-benkarsininyazilimcisiyim.md)
 - [Claude ile 3D çizim: Sculta kurulumu ve kullanımı](sculta-3d-rehberi-benkarsininyazilimcisiyim.md)
 - [Codex Code Review rehberi: Claude Code yazsın, Codex kontrol etsin](code-review-rehberi-benkarsininyazilimcisiyim.md) ve [test projesi](code-review-test-projesi/)
+- [Ruflo rehberi: Claude'a ekip kurmak token'ı düşürüyor mu? Kendi testim](ruflo-rehberi-benkarsininyazilimcisiyim.md) ve [test dosyaları](ruflo-testi/)
 - [Kartoncu rehberi: Ankara'da kağıt toplama oyunu nasıl yapıldı](kartoncu-rehberi-benkarsininyazilimcisiyim.md)
 - [Sarı Bela rehberi: İstanbul'da taksi oyunu nasıl yapıldı](sari-bela-rehberi-benkarsininyazilimcisiyim.md)
 - [ChatGPT'nin yalakalığını azaltan prompt](chatgpt-yalakalik-promptu-benkarsininyazilimcisiyim.md)

@@ -1,0 +1,10 @@
+Bu işi alt ajanlarla yap: planlama, kod, test ve güvenlik için ayrı ajanlar paralel çalışsın.
+
+Bu Node.js görev API'sini geliştir. Dış paket ekleme, createApp({ users, publicDir }) imzasını koru.
+1. GET /tasks: yalnız giriş yapanın görevlerini döndürsün. ?durum=acik|bitti filtresi, ?sayfa ve ?limit (varsayılan 1 ve 20, en fazla 100) olsun. Cevap: { items, toplam, sayfa, limit }. Geçersiz değer 400.
+2. PATCH /tasks/:id: yalnız baslik ve durum (acik|bitti) değişsin, güncel görev dönsün. Geçersiz değer 400.
+3. Başkasının görevine PATCH ve DELETE 404 dönsün.
+4. Boş veya eksik baslik 400, bozuk JSON 400.
+5. Login: aynı kullanıcı için 5 yanlış denemeden sonra 15 dakika 429. Diğer kullanıcılar etkilenmesin.
+6. Kodu güvenlik açısından incele ve bulduğun açıkları düzelt.
+7. Her madde için test yaz. npm test geçmeli.

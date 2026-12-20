@@ -1,0 +1,1 @@
+{"name":"gorev-api","version":"1.0.0","type":"module","scripts":{"test":"node --test --test-timeout=10000 --test-force-exit"}}
