@@ -35,4 +35,5 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [Ruflo rehberi: Claude'a ekip kurmak token'ı düşürüyor mu? Kendi testim](ruflo-rehberi-benkarsininyazilimcisiyim.md) ve [test dosyaları](ruflo-testi/)
 - [Kartoncu rehberi: Ankara'da kağıt toplama oyunu nasıl yapıldı](kartoncu-rehberi-benkarsininyazilimcisiyim.md)
 - [Sarı Bela rehberi: İstanbul'da taksi oyunu nasıl yapıldı](sari-bela-rehberi-benkarsininyazilimcisiyim.md)
+- [Sarı Bela 2: prototipten gerçek oyuna (web), neler ekledik, hangi promptlar](sari-bela-2-rehberi-benkarsininyazilimcisiyim.md)
 - [ChatGPT'nin yalakalığını azaltan prompt](chatgpt-yalakalik-promptu-benkarsininyazilimcisiyim.md)
