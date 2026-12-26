@@ -37,4 +37,5 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [Sarı Bela rehberi: İstanbul'da taksi oyunu nasıl yapıldı](sari-bela-rehberi-benkarsininyazilimcisiyim.md)
 - [Sarı Bela 2: prototipten gerçek oyuna (web), neler ekledik, hangi promptlar](sari-bela-2-rehberi-benkarsininyazilimcisiyim.md)
 - [ChatGPT'nin yalakalığını azaltan prompt](chatgpt-yalakalik-promptu-benkarsininyazilimcisiyim.md)
+- [ChatGPT'nin senin hakkında tuttuğu dosya: oku, düzelt, kapat](chatgpt-dosyan-rehberi-benkarsininyazilimcisiyim.md)
 - [Claude Opus 5.6'ya tek mesajla 30 saniyelik reels: test sonuçları, token ve maliyet](claude-opus-5-6-reels-rehberi-benkarsininyazilimcisiyim.md)
