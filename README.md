@@ -23,6 +23,7 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [reel-aciklama](claude-skills/reel-aciklama/SKILL.md): reel açıklaması yazma kuralları
 - [konusan-karakter](claude-skills/): fotoğrafından konuşan çizgi karakter
 - [video-efekt](claude-skills/video-efekt/): videoda kişiyi ayır, efekt ekle (Mac ve Windows)
+- [hook-rehook](claude-skills/hook-rehook/): videon için hook ve rehook yazar, puanlar, ölçer
 
 ## Araç kurulumları
 - [CLI-Anything kurulumu](cli-anything-kurulum-benkarsininyazilimcisiyim.pdf) (PDF)
@@ -41,3 +42,4 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [ChatGPT'nin yalakalığını azaltan prompt](chatgpt-yalakalik-promptu-benkarsininyazilimcisiyim.md)
 - [ChatGPT'nin senin hakkında tuttuğu dosya: oku, düzelt, kapat](chatgpt-dosyan-rehberi-benkarsininyazilimcisiyim.md)
 - [Claude Opus 5.6'ya tek mesajla 30 saniyelik reels: test sonuçları, token ve maliyet](claude-opus-5-6-reels-rehberi-benkarsininyazilimcisiyim.md)
+- [Neden iğneye baktın? Hook ve rehook rehberi: psikoloji, güncel veriler, kalıplar](hook-rehberi-benkarsininyazilimcisiyim.md)
