@@ -24,6 +24,7 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [konusan-karakter](claude-skills/): fotoğrafından konuşan çizgi karakter
 - [video-efekt](claude-skills/video-efekt/): videoda kişiyi ayır, efekt ekle (Mac ve Windows)
 - [hook-rehook](claude-skills/hook-rehook/): videon için hook ve rehook yazar, puanlar, ölçer
+- [yilbasi-profil-akimi](claude-skills/yilbasi-profil-akimi/): profilinden çıkma yılbaşı videosu, ücretsiz ([rehber](yilbasi-profil-rehberi-benkarsininyazilimcisiyim.md))
 
 ## Araç kurulumları
 - [CLI-Anything kurulumu](cli-anything-kurulum-benkarsininyazilimcisiyim.pdf) (PDF)
