@@ -44,3 +44,4 @@ Rehberler işine yaradıysa repoya yıldız bırakarak destek olabilirsin. GitHu
 - [ChatGPT'nin senin hakkında tuttuğu dosya: oku, düzelt, kapat](chatgpt-dosyan-rehberi-benkarsininyazilimcisiyim.md)
 - [Claude Opus 5.6'ya tek mesajla 30 saniyelik reels: test sonuçları, token ve maliyet](claude-opus-5-6-reels-rehberi-benkarsininyazilimcisiyim.md)
 - [Neden iğneye baktın? Hook ve rehook rehberi: psikoloji, güncel veriler, kalıplar](hook-rehberi-benkarsininyazilimcisiyim.md)
+- [Kendini nasıl güvene alırsın? Güvenlik rehberi: bugün yapılacak 4 adım, ailene hazır mesaj](guvenlik-rehberi-benkarsininyazilimcisiyim.md)
